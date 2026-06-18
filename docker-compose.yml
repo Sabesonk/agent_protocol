@@ -74,8 +74,9 @@ services:
       start_period: 10s
 
   # ── UI layer (activate with: docker compose --profile ui up) ─────────────
-  # Clone first: git clone https://github.com/langchain-ai/agent-chat-ui ui/agent-chat-ui
-  # Extended with deep-agents-ui in U014.
+  # agent-chat-ui: clone https://github.com/langchain-ai/agent-chat-ui ui/agent-chat-ui
+  # design-console: built in-repo (U013)
+  # Extended with deep-agents-ui/agent-inbox in U014.
 
   agent-chat-ui:
     build:
@@ -93,6 +94,26 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  design-console:
+    build:
+      context: ./ui/design-console
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:2026
+        NEXT_PUBLIC_AGENT_CHAT_UI_URL: http://localhost:3000
+    profiles: ["ui"]
+    ports:
+      - "3001:3001"
+    depends_on:
+      runtime:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/ > /dev/null 2>&1 || exit 1"]
       interval: 15s
       timeout: 10s
       retries: 5
