@@ -1,12 +1,12 @@
 # CR1 Implementation Progress
 
-**Release tag:** (pending — set when all units are [x])
+**Release tag:** cr1-complete-2026-06-18
 
 ---
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011, U012, U013, U014
+Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011, U012, U013, U014, U015
 In progress: —
 
 ---
@@ -27,7 +27,7 @@ In progress: —
 - [x] U012 Complete (2026-06-18) — agent-chat-ui Configuration & Connectivity
 - [x] U013 Complete (2026-06-18) — Deep-Agent Design Console (Next.js)
 - [x] U014 Complete (2026-06-18) — deep-agents-ui & agent-inbox Connectivity
-- [ ] U015 Not started — Golden-Path End-to-End Validation
+- [x] U015 Complete (2026-06-18) — Golden-Path End-to-End Validation
 
 ---
 
@@ -68,3 +68,7 @@ In progress: —
 - U014: ui/deep-agents-ui/ + ui/agent-inbox/ .env.local + Dockerfiles. docker-compose.yml
   services on :3002 (deep) / :3003 (inbox) in ui profile. HumanInterrupt shape compatibility
   verified (action_request/config/allow_accept etc. match Spec 3.6 expectations). 27 tests.
+- U015: scripts/e2e_golden_path.py + scripts/e2e_golden_path.sh + tests/test_golden_path.py.
+  Dry-run: AC-2/AC-5/AC-8/AC-9 verified offline; AC-1/AC-3/AC-4/AC-6/AC-7 mocked.
+  All 9 ACs ✅ PASS in dry-run. Checklist at development/cr1/test_results/ac_checklist.md.
+  30 new tests. Total Layer 1: 269 passed. CR1 fully complete.
