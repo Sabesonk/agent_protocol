@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006
+Completed: U001, U002, U003, U004, U005, U006, U007
 In progress: —
 
 ---
@@ -19,7 +19,7 @@ In progress: —
 - [x] U004 Complete (2026-06-18) — FastMCP Math Server
 - [x] U005 Complete (2026-06-18) — Runtime Manifest & Aegra Server Wiring
 - [x] U006 Complete (2026-06-18) — Configurable Deep Agent Factory
-- [ ] U007 Not started — M3 Aegra Parity Verification
+- [x] U007 Complete (2026-06-18) — M3 Aegra Parity Verification
 - [ ] U008 Not started — Docker Compose Infrastructure
 - [ ] U009 Not started — Management SDK Scripts
 - [ ] U010 Not started — MCP-Wired Deep Agent Integration Test
@@ -45,3 +45,5 @@ In progress: —
   subagents at build time. interrupt() inside human_review node for agent-inbox compatibility.
 - U006: DeepAgentConfig/SubagentConfig Python schemas match Spec §3.3 TypeScript contract.
 - U006: Validation: missing 'model' or 'system_prompt' raises ValueError at construction.
+- U007: All 5 parity checks PASSED against live Aegra at :2026. Aegra primary path confirmed.
+  DECISIONS.md D7/D8/D9 recorded. Option D NOT activated. See scripts/m3_results.md.
