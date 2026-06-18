@@ -119,5 +119,47 @@ services:
       retries: 5
       start_period: 30s
 
+  # Clone first: git clone https://github.com/langchain-ai/deep-agents-ui ui/deep-agents-ui
+  deep-agents-ui:
+    build:
+      context: ./ui/deep-agents-ui
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:2026
+        NEXT_PUBLIC_ASSISTANT_ID: deep
+    profiles: ["ui"]
+    ports:
+      - "3002:3002"
+    depends_on:
+      runtime:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3002/ > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Clone first: git clone https://github.com/langchain-ai/agent-inbox ui/agent-inbox
+  # Renders HumanInterrupt (Accept/Edit/Respond/Ignore) and resumes via Command(resume=...) (FR-17)
+  agent-inbox:
+    build:
+      context: ./ui/agent-inbox
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:2026
+    profiles: ["ui"]
+    ports:
+      - "3003:3003"
+    depends_on:
+      runtime:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3003/ > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
 volumes:
   postgres_data:

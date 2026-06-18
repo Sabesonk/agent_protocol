@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011, U012, U013
+Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011, U012, U013, U014
 In progress: —
 
 ---
@@ -26,7 +26,7 @@ In progress: —
 - [x] U011 Complete (2026-06-18) — HITL Interrupt & Resume Flows
 - [x] U012 Complete (2026-06-18) — agent-chat-ui Configuration & Connectivity
 - [x] U013 Complete (2026-06-18) — Deep-Agent Design Console (Next.js)
-- [ ] U014 Not started — deep-agents-ui & agent-inbox Connectivity
+- [x] U014 Complete (2026-06-18) — deep-agents-ui & agent-inbox Connectivity
 - [ ] U015 Not started — Golden-Path End-to-End Validation
 
 ---
@@ -65,3 +65,6 @@ In progress: —
 - U013: ui/design-console/ — Next.js app with DeepAgentForm.tsx, JsonPreview.tsx, page.tsx.
   TS types (deep_agent.ts) mirror Python DeepAgentConfig/SubagentConfig exactly (contract test).
   Save → assistants.create via @langchain/langgraph-sdk; Run → opens agent-chat-ui. 34 tests.
+- U014: ui/deep-agents-ui/ + ui/agent-inbox/ .env.local + Dockerfiles. docker-compose.yml
+  services on :3002 (deep) / :3003 (inbox) in ui profile. HumanInterrupt shape compatibility
+  verified (action_request/config/allow_accept etc. match Spec 3.6 expectations). 27 tests.
