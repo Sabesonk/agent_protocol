@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009
+Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010
 In progress: —
 
 ---
@@ -22,7 +22,7 @@ In progress: —
 - [x] U007 Complete (2026-06-18) — M3 Aegra Parity Verification
 - [x] U008 Complete (2026-06-18) — Docker Compose Infrastructure
 - [x] U009 Complete (2026-06-18) — Management SDK Scripts
-- [ ] U010 Not started — MCP-Wired Deep Agent Integration Test
+- [x] U010 Complete (2026-06-18) — MCP-Wired Deep Agent Integration Test
 - [ ] U011 Not started — HITL Interrupt & Resume Flows
 - [ ] U012 Not started — agent-chat-ui Configuration & Connectivity
 - [ ] U013 Not started — Deep-Agent Design Console (Next.js)
@@ -53,3 +53,6 @@ In progress: —
 - U009: 4 management scripts: manage_assistants.py, manage_threads_runs.py,
   stateless_run.py, checkpoint_history.py. SDK methods confirmed: create/update/search/delete,
   threads.get_history, runs.wait(None,...) for stateless.
+- U010: test_deep_agent_integration.py + test_multi_assistant.py. Assistant A: MCP-wired
+  with multiply subagent (transport="http", url ends /mcp). Assistant B: no MCP, distinct
+  system_prompt. Transport-handshake assertion guards against silent empty toolset (Spec §7).
