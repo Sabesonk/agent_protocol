@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011
+Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011, U012
 In progress: —
 
 ---
@@ -24,7 +24,7 @@ In progress: —
 - [x] U009 Complete (2026-06-18) — Management SDK Scripts
 - [x] U010 Complete (2026-06-18) — MCP-Wired Deep Agent Integration Test
 - [x] U011 Complete (2026-06-18) — HITL Interrupt & Resume Flows
-- [ ] U012 Not started — agent-chat-ui Configuration & Connectivity
+- [x] U012 Complete (2026-06-18) — agent-chat-ui Configuration & Connectivity
 - [ ] U013 Not started — Deep-Agent Design Console (Next.js)
 - [ ] U014 Not started — deep-agents-ui & agent-inbox Connectivity
 - [ ] U015 Not started — Golden-Path End-to-End Validation
@@ -59,3 +59,6 @@ In progress: —
 - U011: test_hitl_interrupt_resume.py. Minimal wrapper graph + MemorySaver tests full
   lifecycle: first invoke → __interrupt__, Command(resume={"approved":True}) completes,
   Command(resume={"approved":False}) ends without run_node. 16 unit tests, all local.
+- U012: ui/agent-chat-ui/.env.local + Dockerfile + docker-compose.yml agent-chat-ui service.
+  NEXT_PUBLIC_API_URL=http://localhost:2026, profile=ui. No LangSmith key. Clone
+  langchain-ai/agent-chat-ui before building (NEXT_PUBLIC_* baked at build time).

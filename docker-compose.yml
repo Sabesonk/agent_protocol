@@ -74,18 +74,29 @@ services:
       start_period: 10s
 
   # ── UI layer (activate with: docker compose --profile ui up) ─────────────
-  # Replaced by agent-chat-ui in U012 / deep-agents-ui in U014.
+  # Clone first: git clone https://github.com/langchain-ai/agent-chat-ui ui/agent-chat-ui
+  # Extended with deep-agents-ui in U014.
 
-  ui:
-    image: nginx:alpine
+  agent-chat-ui:
+    build:
+      context: ./ui/agent-chat-ui
+      dockerfile: Dockerfile
+      args:
+        # Browser-visible URL: uses the host-exposed port (not the docker service name)
+        NEXT_PUBLIC_API_URL: http://localhost:2026
+        NEXT_PUBLIC_ASSISTANT_ID: ${AGENT_CHAT_ASSISTANT_ID:-chat}
     profiles: ["ui"]
     ports:
-      - "3000:80"
+      - "3000:3000"
+    depends_on:
+      runtime:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
 
 volumes:
   postgres_data:
