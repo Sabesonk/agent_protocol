@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001 (Project Scaffolding & Python Dependency Manifest)
+Completed: U001, U002, U003, U004
 In progress: —
 
 ---
@@ -14,9 +14,9 @@ In progress: —
 ## Units
 
 - [x] U001 Complete (2026-06-18) — Project Scaffolding & Python Dependency Manifest
-- [ ] U002 Not started — Chat Raw StateGraph
-- [ ] U003 Not started — React Agent (create_agent build style)
-- [ ] U004 Not started — FastMCP Math Server
+- [x] U002 Complete (2026-06-18) — Chat Raw StateGraph
+- [x] U003 Complete (2026-06-18) — React Agent (create_agent build style)
+- [x] U004 Complete (2026-06-18) — FastMCP Math Server
 - [ ] U005 Not started — Runtime Manifest & Aegra Server Wiring
 - [ ] U006 Not started — Configurable Deep Agent Factory
 - [ ] U007 Not started — M3 Aegra Parity Verification
@@ -33,7 +33,12 @@ In progress: —
 
 ## Notes
 
-- U001: uv venv + uv sync resolves 83 packages cleanly. `mcp[fastmcp]` and `langchain-mcp-adapters` installed
-  successfully via PyPI. `deepagents==0.6.10` already available at exact spec-pinned version.
+- U001: uv venv + uv sync resolves 83 packages cleanly. deepagents==0.6.10 confirmed on PyPI.
 - U001: scripts/test-unit.sh updated to support flat project layout (no backend/frontend subdirs).
-- U001: pytest-cov not installed; removed --no-cov flag from test-unit.sh (no-op without the plugin).
+- U001: pytest-cov not installed; removed --no-cov from test-unit.sh.
+- U002: chat_stategraph._build_graph() accepts optional model param for test injection (no egress).
+- U002: graph.checkpointer is None confirmed — runtime will inject.
+- U003: using langchain.agents.create_agent (not langgraph.prebuilt.create_react_agent) per spec.
+- U003: word_count tool: "".split() → [] (0 words), not [""] (1 word).
+- U004: Transport constants centralized in math_server.py (MCP_SERVER_TRANSPORT / MCP_CLIENT_TRANSPORT).
+- U004: FastMCP._tool_manager.list_tools() confirms both tools registered.
