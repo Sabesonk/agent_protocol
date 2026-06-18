@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010
+Completed: U001, U002, U003, U004, U005, U006, U007, U008, U009, U010, U011
 In progress: —
 
 ---
@@ -23,7 +23,7 @@ In progress: —
 - [x] U008 Complete (2026-06-18) — Docker Compose Infrastructure
 - [x] U009 Complete (2026-06-18) — Management SDK Scripts
 - [x] U010 Complete (2026-06-18) — MCP-Wired Deep Agent Integration Test
-- [ ] U011 Not started — HITL Interrupt & Resume Flows
+- [x] U011 Complete (2026-06-18) — HITL Interrupt & Resume Flows
 - [ ] U012 Not started — agent-chat-ui Configuration & Connectivity
 - [ ] U013 Not started — Deep-Agent Design Console (Next.js)
 - [ ] U014 Not started — deep-agents-ui & agent-inbox Connectivity
@@ -56,3 +56,6 @@ In progress: —
 - U010: test_deep_agent_integration.py + test_multi_assistant.py. Assistant A: MCP-wired
   with multiply subagent (transport="http", url ends /mcp). Assistant B: no MCP, distinct
   system_prompt. Transport-handshake assertion guards against silent empty toolset (Spec §7).
+- U011: test_hitl_interrupt_resume.py. Minimal wrapper graph + MemorySaver tests full
+  lifecycle: first invoke → __interrupt__, Command(resume={"approved":True}) completes,
+  Command(resume={"approved":False}) ends without run_node. 16 unit tests, all local.
