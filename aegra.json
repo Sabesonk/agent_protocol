@@ -1,0 +1,7 @@
+{
+  "graphs": {
+    "chat": "./graphs/chat_stategraph.py:graph",
+    "agent": "./graphs/react_agent.py:graph",
+    "deep": "./graphs/configurable_deep_agent.py:make_graph"
+  }
+}

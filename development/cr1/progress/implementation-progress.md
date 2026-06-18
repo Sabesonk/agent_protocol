@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004
+Completed: U001, U002, U003, U004, U005, U006
 In progress: —
 
 ---
@@ -17,8 +17,8 @@ In progress: —
 - [x] U002 Complete (2026-06-18) — Chat Raw StateGraph
 - [x] U003 Complete (2026-06-18) — React Agent (create_agent build style)
 - [x] U004 Complete (2026-06-18) — FastMCP Math Server
-- [ ] U005 Not started — Runtime Manifest & Aegra Server Wiring
-- [ ] U006 Not started — Configurable Deep Agent Factory
+- [x] U005 Complete (2026-06-18) — Runtime Manifest & Aegra Server Wiring
+- [x] U006 Complete (2026-06-18) — Configurable Deep Agent Factory
 - [ ] U007 Not started — M3 Aegra Parity Verification
 - [ ] U008 Not started — Docker Compose Infrastructure
 - [ ] U009 Not started — Management SDK Scripts
@@ -33,12 +33,15 @@ In progress: —
 
 ## Notes
 
-- U001: uv venv + uv sync resolves 83 packages cleanly. deepagents==0.6.10 confirmed on PyPI.
-- U001: scripts/test-unit.sh updated to support flat project layout (no backend/frontend subdirs).
-- U001: pytest-cov not installed; removed --no-cov from test-unit.sh.
-- U002: chat_stategraph._build_graph() accepts optional model param for test injection (no egress).
-- U002: graph.checkpointer is None confirmed — runtime will inject.
+- U001: uv venv + uv sync resolves 83 packages. deepagents==0.6.10 on PyPI.
+- U001: scripts/test-unit.sh updated for flat project layout.
+- U002: chat_stategraph._build_graph() accepts optional model param for test injection.
 - U003: using langchain.agents.create_agent (not langgraph.prebuilt.create_react_agent) per spec.
-- U003: word_count tool: "".split() → [] (0 words), not [""] (1 word).
-- U004: Transport constants centralized in math_server.py (MCP_SERVER_TRANSPORT / MCP_CLIENT_TRANSPORT).
-- U004: FastMCP._tool_manager.list_tools() confirms both tools registered.
+- U004: transport constants centralized (MCP_SERVER_TRANSPORT / MCP_CLIENT_TRANSPORT).
+- U005: aegra-cli 0.9.21 on PyPI; installs aegra_api. Format: {"graphs": {"id": "./path/file.py:export"}}.
+  Aegra auto-discovers aegra.json in CWD; defaults to port 2026.
+- U005: configurable_deep_agent.py stub added to satisfy manifest path reference before U006.
+- U006: Wrapper StateGraph (human_review → run_deep_agent); deepagents #569 mitigation: bake
+  subagents at build time. interrupt() inside human_review node for agent-inbox compatibility.
+- U006: DeepAgentConfig/SubagentConfig Python schemas match Spec §3.3 TypeScript contract.
+- U006: Validation: missing 'model' or 'system_prompt' raises ValueError at construction.
