@@ -6,7 +6,7 @@
 
 ## PR Rollup Summary
 
-Completed: U001, U002, U003, U004, U005, U006, U007
+Completed: U001, U002, U003, U004, U005, U006, U007, U008
 In progress: —
 
 ---
@@ -20,7 +20,7 @@ In progress: —
 - [x] U005 Complete (2026-06-18) — Runtime Manifest & Aegra Server Wiring
 - [x] U006 Complete (2026-06-18) — Configurable Deep Agent Factory
 - [x] U007 Complete (2026-06-18) — M3 Aegra Parity Verification
-- [ ] U008 Not started — Docker Compose Infrastructure
+- [x] U008 Complete (2026-06-18) — Docker Compose Infrastructure
 - [ ] U009 Not started — Management SDK Scripts
 - [ ] U010 Not started — MCP-Wired Deep Agent Integration Test
 - [ ] U011 Not started — HITL Interrupt & Resume Flows
@@ -47,3 +47,6 @@ In progress: —
 - U006: Validation: missing 'model' or 'system_prompt' raises ValueError at construction.
 - U007: All 5 parity checks PASSED against live Aegra at :2026. Aegra primary path confirmed.
   DECISIONS.md D7/D8/D9 recorded. Option D NOT activated. See scripts/m3_results.md.
+- U008: docker-compose.yml + docker/{runtime,mcp}.Dockerfile + docker/init-pgvector.sql.
+  postgres/redis healthchecks gate runtime startup. OPENAI_BASE_URL asserted at container startup.
+  Redis 7 RSALv2 risk noted in compose comment; Valkey substitution path documented.

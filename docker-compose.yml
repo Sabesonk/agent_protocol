@@ -1,0 +1,91 @@
+services:
+
+  # ── Data layer ────────────────────────────────────────────────────────────
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aegra
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-pgvector.sql:/docker-entrypoint-initdb.d/00-init-pgvector.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aegra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    # redis:7.2.x is under RSALv2 (not Apache-2.0/MIT). See DECISIONS.md D8 risk.
+    # To substitute: replace with valkey/valkey:8-alpine (Apache-2.0).
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Application layer ─────────────────────────────────────────────────────
+
+  runtime:
+    build:
+      context: .
+      dockerfile: docker/runtime.Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/aegra
+      REDIS_URL: redis://redis:6379
+      REDIS_BROKER_ENABLED: "true"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # Required: assertion in CMD exits 1 if this is unset (NFR-1, §7)
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+    ports:
+      - "2026:2026"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:2026/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: docker/mcp.Dockerfile
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "8000"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # ── UI layer (activate with: docker compose --profile ui up) ─────────────
+  # Replaced by agent-chat-ui in U012 / deep-agents-ui in U014.
+
+  ui:
+    image: nginx:alpine
+    profiles: ["ui"]
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/ > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  postgres_data:
